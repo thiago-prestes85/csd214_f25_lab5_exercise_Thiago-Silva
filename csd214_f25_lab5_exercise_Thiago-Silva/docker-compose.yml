@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: csd214-lab5-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: csd214_lab5
+      MYSQL_USER: lab5user
+      MYSQL_PASSWORD: lab5pass
+    ports:
+      - "3334:3306"
+    volumes:
+      - ./volumes/mysql-data:/var/lib/mysql
