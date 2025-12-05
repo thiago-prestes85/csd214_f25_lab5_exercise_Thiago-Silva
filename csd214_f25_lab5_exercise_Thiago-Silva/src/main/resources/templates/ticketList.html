@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tickets</title>
+</head>
+<body>
+
+<h1>Tickets</h1>
+
+<a th:href="@{/}">Home</a>
+
+<table border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Description</th>
+        <th>Price</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <!-- Loop through the list of tickets -->
+    <tr th:each="t : ${tickets}">
+        <td th:text="${t.id}">1</td>
+        <td th:text="${t.description}">Example</td>
+        <td th:text="${t.price}">20.00</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

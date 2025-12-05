@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Magazine List</title>
+</head>
+<body>
+<h1>Magazines</h1>
+
+<!-- Link back to home (we'll create index.html later) -->
+<a th:href="@{/}">Home</a>
+
+<table border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Price</th>
+        <th>Copies</th>
+        <th>Order Quantity</th>
+        <th>Current Issue</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <!-- Loop through list of magazines -->
+    <tr th:each="mag : ${magazines}">
+        <td th:text="${mag.id}">1</td>
+        <td th:text="${mag.title}">Example Title</td>
+        <td th:text="${mag.price}">0.00</td>
+        <td th:text="${mag.copies}">10</td>
+        <td th:text="${mag.orderQty}">30</td>
+        <td th:text="${mag.currentIssue}">2025-01-01</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
